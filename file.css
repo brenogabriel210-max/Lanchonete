@@ -245,29 +245,67 @@ h1 {
     font-family: 'Fraunces', serif;
     font-size: 22px;
 }
+img {
+    max-width: 100%;
+    display: block;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+#flavors-dialog {
+    width: min(90vw, 360px);
+}
+
 @media (max-width: 900px) {
-    .content-grid{
+    .content-grid {
         grid-template-columns: 1fr;
-        gap: 12px;
-        justify-items: center;
     }
     .cart-sidebar {
         position: static;
     }
+    .navbar {
+        justify-content: center;
+    }
 }
-@media (max-width: 480px) {
-    body{
+
+@media (max-width: 600px) {
+    body {
         padding: 14px;
+    }
+    h1 {
+        font-size: 28px;
+    }
+    .brand strong {
+        font-size: 30px;
+    }
+    .logo-icon {
+        width: 44px;
+        height: 44px;
+    }
+    .navbar a {
+        font-size: 16px;
+        padding: 8px 14px;
     }
     .products-grid {
         gap: 10px;
+    }
+    .product-card {
+        padding: 10px;
     }
     .card-cover {
         height: 80px;
         font-size: 22px;
     }
+    .product-card h3 {
+        font-size: 16px;
+    }
 }
-@media (max-width: 600px) {
-    .brand strong { font-size: 30px; }
-    .navbar a { font-size: 16px; padding: 8px 14px;}
+
+@media (max-width: 360px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
 }

@@ -1,33 +1,56 @@
-from flask import Flask, jsonify, render_template, request
+import json
+from datetime import datetime
+from flask import Flask, jsonify, request, send_from_directory
 
-app = Flask(_name_, template_folder=".", static_folder=".")
-
-
-@app.route("/")
-def home():
-    # Renderiza o seu index.html na raiz do projeto
-    return render_template("index.html")
+app = Flask(__name__)
+ARQUIVO = 'pedidos.json'
 
 
-@app.route("/api/pedido", methods=["POST"])
-def receber_pedido():
-    # Recebe os dados do carrinho enviados pelo JavaScript do front-end
-    dados_pedido = request.get_json()
+def ler_pedidos():
+    try:
+        with open(ARQUIVO, encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
 
-    print("Novo pedido recebido na Lanchonete Dona Ruth:", dados_pedido)
 
-    # Aqui você pode salvar no banco de dados, gerar comandas ou logar no terminal
-    resposta = {
-        "status": "sucesso",
-        "mensagem": (
-            "Pedido registrado com sucesso no back-end Python da Dona Ruth!"
-        ),
-        "pedido": dados_pedido,
+@app.route('/')
+def inicio():
+    return send_from_directory('.', 'index.html')
+
+
+@app.route('/<arquivo>')
+def estaticos(arquivo):
+    if arquivo in ('file.css', 'scripts.js'):
+        return send_from_directory('.', arquivo)
+    return '', 404
+
+
+@app.route('/pedido', methods=['POST'])
+def novo_pedido():
+    itens = request.get_json().get('itens', [])
+    if not itens:
+        return jsonify(erro='Pedido vazio'), 400
+
+    pedidos = ler_pedidos()
+    pedido = {
+        'numero': len(pedidos) + 1,
+        'hora': datetime.now().strftime('%d/%m/%Y %H:%M'),
+        'itens': itens,
+        'total': sum(i['preco'] * i['qtd'] for i in itens)
     }
+    pedidos.append(pedido)
 
-    return jsonify(resposta)
+    with open(ARQUIVO, 'w', encoding='utf-8') as f:
+        json.dump(pedidos, f, ensure_ascii=False, indent=2)
+
+    return jsonify(numero=pedido['numero'], total=pedido['total'])
 
 
-if _name_ == "_main_":
-    print("Servidor da Lanchonete Dona Ruth rodando...")
-    app.run(debug=True, port=5000)
+@app.route('/pedidos')
+def listar():
+    return jsonify(ler_pedidos())
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
