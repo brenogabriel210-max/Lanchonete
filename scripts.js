@@ -145,5 +145,5 @@ document.querySelector('.checkout-btn').addEventListener('click', async () => {
     }
     alert(`Pedido #${dados.numero} confirmado! Total: ${formatar(dados.total)}`);
     carrinho = [];
-    desenharCarrinho();
+    desenharcarrinho();
 });
