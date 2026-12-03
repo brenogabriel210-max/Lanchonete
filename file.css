@@ -91,6 +91,18 @@ h1 {
 .menu-section h2 {
     font-size: 22px;
 }
+.menu-section {
+    display: none;
+}
+
+.menu-section.ativa {
+    display: block;
+}
+
+.navbar nav a.ativa {
+    background: var(--terracota);
+    color: white;
+}
 .products-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
