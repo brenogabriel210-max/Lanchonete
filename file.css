@@ -213,7 +213,7 @@ h1 {
     padding: 10px 0;
     border-bottom: 1px solid var(--border);
 }
-.car-item-info {
+.cart-item-info {
     display: flex;
     flex-direction: column;
     font-size: 14px;
