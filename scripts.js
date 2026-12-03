@@ -1,5 +1,5 @@
-const dialog = document.getElementById('flavor-dialog');
-const lista = document.getElementById('flavor-list');
+const dialog = document.getElementById('flavors-dialog');
+const lista = document.getElementById('flavors-list');
 const titulo = dialog.querySelector('h4');
 const itenscarrinho = document.getElementById('cart-items');
 const totalcarrinho = document.getElementById('cart-total');
