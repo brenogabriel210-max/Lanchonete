@@ -170,3 +170,19 @@ document.querySelectorAll('.add-btn').forEach(btn => {
 document.getElementById('flavors-cancel').addEventListener('click', () => dialog.close());
 
 desenharcarrinho();
+const abas = document.querySelectorAll('.navbar nav a');
+const secoes = document.querySelectorAll('.menu-section');
+
+function mostrarsecao(id) {
+    secoes.forEach(s => s.classList.toggle('ativa', s.id === id));
+    abas.forEach(a => a.classList.toggle('ativa', a.getAttribute('href') === '#' + id));
+}
+
+abas.forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        mostrarsecao(a.getAttribute('href').slice(1));
+    });
+});
+
+mostrarsecao('salgados');
