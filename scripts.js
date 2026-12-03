@@ -181,7 +181,7 @@ function mostrarsecao(id) {
 abas.forEach(a => {
     a.addEventListener('click', e => {
         e.preventDefault();
-        mostrarsecao(a.getAttribute('id').slice(1));
+        mostrarsecao(a.getAttribute('href').slice(1));
     });
 });
 
